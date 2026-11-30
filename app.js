@@ -9,10 +9,10 @@
 
   // Quellen-Tabelle
   const rows = [
-    ['Schritte', 'Schritte von heute und den letzten Tagen', ['Apple Health', 'Health Connect']],
+    ['Schritte', 'Heute und die letzten Tage', ['Apple Health', 'Health Connect']],
     ['Kalorien', 'Aktive Kalorien, die dein Gerät gemessen hat', ['Apple Health', 'Health Connect']],
     ['Training', 'Trainings mit Dauer und Puls, oder Sätze mit kg und Wiederholungen', ['Apple Health', 'Health Connect', 'Von dir eingetragen']],
-    ['Gewicht', 'Verlauf auf einer echten Zeitachse, ein Punkt pro Messung', ['Waage via Health', 'Von dir eingetragen']],
+    ['Gewicht', 'Dein Verlauf über Wochen und Monate', ['Waage via Health', 'Von dir eingetragen']],
     ['Essen', 'Kalorien und Makros pro Mahlzeit, Rest bis zum Tagesziel', ['Von dir eingetragen']],
     ['Wasser', 'Gläser pro Tag, gespeichert in deinem Konto', ['Von dir eingetragen']],
     ['Gewohnheiten', 'Was du heute abgehakt hast und deine Serie', ['Von dir abgehakt']],
@@ -27,12 +27,12 @@
 
   // Ein Tag mit Improvely
   const story = [
-    ['07:12', 'Ein Glas nach dem Aufstehen', 'Tipp aufs Plus. Schritte, Kalorien und Trainings kommen aus Apple Health oder Health Connect. Ist nichts verbunden, steht ein Strich.'],
-    ['12:30', 'Mittagessen eintragen', 'Name und Kalorien rein, Improvely rechnet zusammen. Dein Tagesziel kommt aus deinen Angaben beim Start, deshalb fehlt es in diesem Beispiel.'],
-    ['17:45', 'Training starten', 'Die Stoppuhr läuft wirklich. Sätze trägst du mit kg und Wiederholungen ein. Den Puls siehst du nur, wenn eine Uhr ihn misst.'],
-    ['20:30', 'Abhaken, was geklappt hat', 'Die Serie zählt nur Tage, an denen du wirklich abgehakt hast. Kein Bonus, kein Aufrunden.'],
-    ['22:10', 'Wenn der Drang kommt', 'Für Gewohnheiten, die du loswerden willst. Halte fest, wie stark es ist. Saubere Tage zählen, nicht gute Vorsätze.'],
-    ['23:00', 'Was der Tag wirklich war', 'Die Übersicht zeigt, was du eingetragen hast. Hier ist es genau das, was du eben in die Handys getippt hast.'],
+    ['07:12', 'Ein Glas nach dem Aufstehen', 'Tipp aufs Plus, und das erste Glas ist drin. Schritte, Kalorien und Trainings kommen von allein aus Apple Health oder Health Connect.'],
+    ['12:30', 'Mittagessen eintragen', 'Name und Kalorien, fertig. Improvely zählt mit und zeigt, wie viel bis zu deinem Tagesziel noch übrig ist.'],
+    ['17:45', 'Training starten', 'Stoppuhr an, Sätze mit Gewicht und Wiederholungen eintragen. Trägst du eine Uhr, siehst du auch deinen Puls.'],
+    ['20:30', 'Abhaken, was geklappt hat', 'Hak deine Gewohnheiten ab und sieh, wie lange deine Serie schon läuft.'],
+    ['22:10', 'Wenn der Drang kommt', 'Für Gewohnheiten, die du loswerden willst: Halte fest, wie stark der Drang ist, und zähl deine sauberen Tage. Wird es eng, hilft eine kurze Atempause.'],
+    ['23:00', 'Dein Tag auf einen Blick', 'Die Übersicht zeigt, was du geschafft hast, über Tage und Wochen. Hier ist es alles, was du eben in die Handys getippt hast.'],
   ];
   const rail = $('#rail'), slides = $$('.slide'), N = slides.length, pin = $('#tag');
   $('#progress').innerHTML = story.map((s, i) => `<button data-go="${i}" aria-label="${s[0]} ${esc(s[1])}"><span></span></button>`).join('');

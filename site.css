@@ -405,3 +405,4 @@ main.band{padding:0 max(5vw,16px) 6px}
 details{border-color:var(--rule)}
 details p{color:rgba(255,255,255,.7)}
 @media(max-width:900px){.doc{grid-template-columns:minmax(0,1fr)}}
+.story-head h1{line-height:.92}
