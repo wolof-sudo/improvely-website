@@ -58,14 +58,15 @@
       s.style.setProperty('--tx', x.toFixed(1) + 'px');
       s.style.setProperty('--sc', (1 - Math.min(k, 1.5) * .2).toFixed(3));
       s.style.setProperty('--ry', reduce ? '0deg' : (Math.max(-1, Math.min(1, d)) * -30).toFixed(1) + 'deg');
-      s.style.setProperty('--bl', reduce ? '0px' : (Math.max(0, Math.min(k, 2) - .12) * 3.2).toFixed(2) + 'px');
+      s.style.setProperty('--bl', reduce ? '0px' : (Math.max(0, Math.min(k, 2) - .6) * 3.4).toFixed(2) + 'px');
       s.style.setProperty('--op', Math.max(0, 1 - Math.max(0, k - .9) * .5).toFixed(2));
       s.style.zIndex = String(10 - Math.round(a * 2));
     });
-    setActive(Math.round(pos));
+    // Hysterese: erst umschalten, wenn das nächste Handy klar vorne ist
+    if (cur < 0 || Math.abs(pos - cur) > .6) setActive(Math.round(pos));
   };
   // weich nachziehen, damit es sich wie eine Kamerafahrt anfühlt
-  const loop = () => { pos += (target - pos) * (reduce ? 1 : .14); if (Math.abs(target - pos) < .001) pos = target; layout(); raf = pos === target ? 0 : requestAnimationFrame(loop); };
+  const loop = () => { pos += (target - pos) * (reduce ? 1 : .16); if (Math.abs(target - pos) < .002) pos = target; layout(); raf = pos === target ? 0 : requestAnimationFrame(loop); };
   const onScroll = () => { target = fromScroll(); if (!raf) raf = requestAnimationFrame(loop); };
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', () => { scale(); onScroll(); });

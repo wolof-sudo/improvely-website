@@ -280,8 +280,6 @@ footer a{color:#f3f4f7}
 @media(max-width:900px){.story-head{grid-template-columns:minmax(0,1fr)}.story-copy{grid-template-columns:auto minmax(0,1fr)}.story-nav{grid-column:1/-1;justify-content:space-between}}
 @media(max-width:600px){.story{--pw:min(250px,66vw)}.story-copy{grid-template-columns:minmax(0,1fr)}.story-time{font-size:56px}}
 @media (prefers-reduced-motion:no-preference){
-  .js .story-copy.swap .story-time,.js .story-copy.swap h2{animation:squeeze .7s cubic-bezier(.2,.8,.2,1)}
-  .js .story-copy.swap p{animation:rise .5s .08s cubic-bezier(.2,.8,.2,1) both}
   .js .story .rail{animation:railin 1.2s .3s cubic-bezier(.2,.8,.2,1) both}
   @keyframes railin{from{opacity:0;transform:translateY(90px)}to{opacity:1;transform:none}}
 }
@@ -325,7 +323,6 @@ footer a{color:#f3f4f7}
 
 /* ---------- Bildschirmwechsel beim Scrollen ----------
    Der Abschnitt bleibt stehen; 100svh Scrollweg pro Bildschirm. */
-html{scroll-snap-type:y proximity}
 .pin{position:relative;height:600svh;background:var(--hero);color:#fff;--pw:min(300px,64vw,calc((100svh - 290px)/2.07))}
 .pin-sticky{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-bottom:12px}
 .pin-steps{position:absolute;inset:0 0 100svh;display:grid;grid-template-rows:repeat(5,1fr) 0;pointer-events:none}
@@ -406,3 +403,24 @@ details{border-color:var(--rule)}
 details p{color:rgba(255,255,255,.7)}
 @media(max-width:900px){.doc{grid-template-columns:minmax(0,1fr)}}
 .story-head h1{line-height:.92}
+
+/* Story-Text: ruhiger Wechsel, feste Höhe, damit nichts springt */
+.story-copy .txt{min-height:calc(34px*1.05 + 6px + 17px*1.55*3)}
+.story-copy h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.story-time{font-variant-numeric:tabular-nums;min-width:3.4ch}
+.pin-steps{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .story-copy.swap .story-time,.story-copy.swap .txt{animation:copyin .4s cubic-bezier(.2,.8,.2,1)}
+  @keyframes copyin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+@media(max-width:900px){.story-copy h2{white-space:normal}.story-copy .txt{min-height:calc(26px*1.1*2 + 6px + 17px*1.55*4)}}
+@media(max-width:600px){.story-copy .txt{min-height:calc(22px*1.1*2 + 6px + 15px*1.55*5)}}
+.slide{backface-visibility:hidden}
+@media(max-width:600px){
+  .pin{--pw:min(250px,62vw,calc((100svh - 400px)/2.07))}
+  .story-copy{padding-top:10px}
+  .story-copy .txt{min-height:calc(22px*1.1*2 + 6px + 15px*1.5*4)}
+  .story-copy p{line-height:1.5}
+  .story-nav{display:none}
+  .pin .progress{margin-top:6px}
+}
