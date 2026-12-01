@@ -146,3 +146,51 @@
 
   scale(); target = pos = fromScroll(); layout();
 }
+
+// Rangliste: live aus der App. Nur wer in der App "Show me on improvely.app" eingeschaltet hat.
+{
+  const API = 'https://v0-improvely.vercel.app/api/public/leaderboard';
+  const list = document.getElementById('board');
+  const note = document.getElementById('boardNote');
+  const tabs = [...document.querySelectorAll('.board-tabs button')];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const cache = {};
+  let current = 'weekly', seq = 0;
+
+  const ghosts = () => { list.innerHTML = '<li class="ghost"></li>'.repeat(3); list.setAttribute('aria-busy', 'true'); };
+  const render = (data) => {
+    list.setAttribute('aria-busy', 'false');
+    if (!data.entries.length) {
+      list.innerHTML = '<li class="msg">Noch niemand in diesem Zeitraum. In der App unter Settings → Leaderboard „Show me on improvely.app“ einschalten, dann stehst du hier.</li>';
+    } else {
+      list.innerHTML = data.entries.map(e =>
+        `<li><span class="rank">${e.rank}</span><span class="who">${esc(e.name)}</span><span class="pts">${Number(e.score).toLocaleString('de-CH')}<small>Pkt.</small></span></li>`
+      ).join('');
+    }
+    const t = new Date(data.updatedAt);
+    note.textContent = Number.isNaN(t.getTime()) ? '' : `Stand ${t.toLocaleTimeString('de-CH', { hour: '2-digit', minute: '2-digit' })} Uhr, wird alle paar Minuten aktualisiert.`;
+  };
+  const load = async (period) => {
+    const mine = ++seq;
+    if (cache[period]) { render(cache[period]); return; }
+    ghosts();
+    try {
+      const res = await fetch(`${API}?period=${period}`, { headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(res.status);
+      const data = await res.json();
+      cache[period] = data;
+      if (mine === seq) render(data);
+    } catch (e) {
+      if (mine !== seq) return;
+      list.setAttribute('aria-busy', 'false');
+      list.innerHTML = '<li class="msg">Die Rangliste ist gerade nicht erreichbar. Versuch es in ein paar Minuten nochmal.</li>';
+      note.textContent = '';
+    }
+  };
+  tabs.forEach(b => b.addEventListener('click', () => {
+    current = b.dataset.period;
+    tabs.forEach(t => t.setAttribute('aria-pressed', String(t === b)));
+    load(current);
+  }));
+  load(current);
+}

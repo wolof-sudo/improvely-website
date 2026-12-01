@@ -432,3 +432,22 @@ details p{color:rgba(255,255,255,.7)}
 main .start>.wrap{background:var(--orange)}
 html{background:#0022ff}
 .doc.single{grid-template-columns:minmax(0,1fr)}
+
+/* Rangliste (live from the app, only people who allowed it) */
+.board-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 32px;flex-wrap:wrap}
+.board-head .intro{margin-bottom:28px}
+.board-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:rgba(255,255,255,.08);margin-bottom:28px}
+.board-tabs button{font:700 16px/1 Archivo,sans-serif;color:rgba(255,255,255,.7);background:transparent;border:0;border-radius:9px;min-height:44px;padding:0 18px;cursor:pointer}
+.board-tabs button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.board-list{list-style:none;margin:0;padding:0;border-top:2px solid #fff}
+.board-list li{display:grid;grid-template-columns:clamp(56px,8vw,96px) minmax(0,1fr) auto;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.board-list .rank{font-stretch:62%;font-weight:900;font-size:clamp(36px,5vw,56px);line-height:.9;font-variant-numeric:tabular-nums}
+.board-list .who{font-size:clamp(19px,2vw,24px);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board-list .pts{font-stretch:62%;font-weight:900;font-size:clamp(24px,3vw,34px);font-variant-numeric:tabular-nums}
+.board-list .pts small{font-stretch:100%;font-weight:500;font-size:15px;color:rgba(255,255,255,.7);margin-left:4px}
+/* Tiles are always ink on blue (see "Dem App-Design treu"): the leader in the light blue that reads on ink. */
+.board-list li:first-child .rank,.board-list li:first-child .pts{color:#7d8cff}
+.board-list li.ghost{height:66px}
+.board-list li.ghost::after{content:"";grid-column:1/-1;height:18px;border-radius:9px;background:rgba(255,255,255,.08)}
+.board-list li.msg{display:block;color:rgba(255,255,255,.7);font-size:18px;padding:22px 0}
+.board-note{color:rgba(255,255,255,.7);font-size:15px;margin:16px 0 0}
