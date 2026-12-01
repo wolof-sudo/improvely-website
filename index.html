@@ -72,28 +72,27 @@
 </section>
 
 <section class="band" id="woher" aria-labelledby="woher-title">
-  <div class="wrap">
+  <div class="wrap split">
     <div class="head">
       <h2 id="woher-title">Alles, was deinen Tag ausmacht</h2>
-      <p class="intro">Manches kommt automatisch von deinem Handy oder deiner Uhr. Den Rest trägst du mit ein, zwei Tipps ein.</p>
+      <p class="intro">Manches kommt von allein von deinem Handy oder deiner Uhr. Den Rest trägst du mit einem Tipp ein.</p>
     </div>
     <div class="areas" id="areas"></div>
   </div>
 </section>
 
 <section class="band" id="rangliste" aria-labelledby="board-title">
-  <div class="wrap">
-    <div class="card board-card">
-      <div class="board-head">
-        <div class="head">
-          <h2 id="board-title">Wer gerade vorne liegt</h2>
-          <p class="intro">Punkte für Trainingssätze, abgehakte Gewohnheiten und eingetragene Mahlzeiten, pro Tag gedeckelt. Hier steht nur, wer das in der App erlaubt hat.</p>
-        </div>
-        <div class="board-tabs" role="group" aria-label="Zeitraum">
-          <button type="button" data-period="daily">Heute</button>
-          <button type="button" data-period="weekly" aria-pressed="true">Woche</button>
-          <button type="button" data-period="monthly">Monat</button>
-        </div>
+  <div class="wrap split board">
+    <div class="head">
+      <h2 id="board-title">Wer gerade vorne liegt</h2>
+      <p class="intro">Punkte gibt es für Trainingssätze, abgehakte Gewohnheiten und eingetragene Mahlzeiten, pro Tag gedeckelt. Wer jeden Tag dranbleibt, liegt vorne, nicht wer am meisten einträgt.</p>
+      <p class="intro small">Hier steht nur, wer in der App „Show me on improvely.app“ eingeschaltet hat.</p>
+    </div>
+    <div class="board-card">
+      <div class="board-tabs" role="group" aria-label="Zeitraum">
+        <button type="button" data-period="daily">Heute</button>
+        <button type="button" data-period="weekly" aria-pressed="true">Woche</button>
+        <button type="button" data-period="monthly">Monat</button>
       </div>
       <ol class="board-list" id="board" aria-live="polite" aria-busy="true"></ol>
       <p class="board-note" id="boardNote"></p>
@@ -105,12 +104,11 @@
   <div class="wrap">
     <div class="head">
       <h2 id="start-title">So fängst du an</h2>
-      <p class="intro">Drei Schritte, dann zeigt Improvely deinen ersten Tag.</p>
     </div>
-    <ol class="grid3 steps">
-      <li class="card"><h3>Konto erstellen</h3><p>Mit E-Mail und Passwort, oder mit Apple oder Google.</p></li>
-      <li class="card"><h3>Ziele setzen</h3><p>Alter, Grösse, Gewicht und dein Ziel. Daraus rechnet Improvely deinen Kalorien- und Wasserbedarf. Dein Geschlecht musst du nicht angeben.</p></li>
-      <li class="card"><h3>Daten verbinden</h3><p>Beim ersten Start fragt die App einmal nach Apple Health oder Health Connect. Ohne Erlaubnis funktioniert alles andere trotzdem.</p></li>
+    <ol class="steps">
+      <li><span class="num" aria-hidden="true">1</span><h3>Konto erstellen</h3><p>Mit E-Mail und Passwort, oder mit Apple oder Google.</p></li>
+      <li><span class="num" aria-hidden="true">2</span><h3>Ziele setzen</h3><p>Alter, Grösse, Gewicht und dein Ziel. Daraus rechnet Improvely deinen Kalorien- und Wasserbedarf.</p></li>
+      <li><span class="num" aria-hidden="true">3</span><h3>Daten verbinden</h3><p>Beim ersten Start fragt die App einmal nach Apple Health oder Health Connect. Ohne Erlaubnis geht alles andere trotzdem.</p></li>
     </ol>
   </div>
 </section>
@@ -121,25 +119,23 @@
       <h2 id="daten-title">Deine Daten bleiben deine</h2>
       <p class="intro">Alle Details stehen in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
     </div>
-    <div class="grid3 facts">
-      <div class="card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span><h3>Gesundheitsdaten bleiben auf dem Handy</h3><p>Schritte, Kalorien, Trainings, Puls und Gewicht werden nur auf deinem Gerät angezeigt. Einzige Ausnahme: Schlafzeiten speichert Improvely in deinem Konto, damit dein Schlaf-Score Nächte vergleichen kann.</p></div>
-      <div class="card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></span><h3>Alles exportieren</h3><p>Unter Settings → Your data lädst du alles herunter, was Improvely über dich speichert.</p></div>
-      <div class="card"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></svg></span><h3>Konto löschen</h3><p>Ein Schritt in der App oder <a href="konto-loeschen.html">eine E-Mail</a> löscht dein Konto und alle Einträge sofort.</p></div>
+    <div class="facts">
+      <div><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span><h3>Gesundheitsdaten bleiben auf dem Handy</h3><p>Schritte, Kalorien, Trainings, Puls und Gewicht siehst nur du auf deinem Gerät. Einzige Ausnahme sind Schlafzeiten: Die speichert Improvely in deinem Konto, damit der Schlaf-Score Nächte vergleichen kann.</p></div>
+      <div><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></span><h3>Alles exportieren</h3><p>Unter Settings → Your data lädst du alles herunter, was Improvely über dich speichert.</p></div>
+      <div><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></svg></span><h3>Konto löschen</h3><p>Ein Schritt in der App oder <a href="konto-loeschen.html">eine E-Mail</a> löscht dein Konto und alle Einträge sofort.</p></div>
     </div>
   </div>
 </section>
 
 <section class="band start" aria-labelledby="soon-title">
   <div class="wrap">
-    <div class="card">
-      <div class="brand">
-        <img src="assets/logo.svg" width="64" height="64" alt="">
-        <div>
-          <h2 id="soon-title">Bald im App Store und bei Google Play</h2>
-          <p>Improvely ist noch in Arbeit. Fragen oder Ideen? Schreib mir.</p>
-        </div>
+    <div class="start-card">
+      <div>
+        <h2 id="soon-title">Bald im App Store und bei Google Play</h2>
+        <p>Improvely ist noch in Arbeit. Fragen oder Ideen? Schreib mir.</p>
+        <a class="btn go" href="support.html#kontakt">Nachricht schreiben</a>
       </div>
-      <a class="btn go" href="support.html#kontakt">Kontakt</a>
+      <img class="app-icon" src="assets/logo.svg" width="160" height="160" alt="Das App-Icon von Improvely">
     </div>
   </div>
 </section>

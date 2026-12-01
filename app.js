@@ -29,7 +29,7 @@ const esc = (s) =>
     box.innerHTML = areas
       .map(
         ([name, text, chips, tone, svg]) =>
-          `<article class="card area" style="--tone:var(--${tone});--tint:var(--${tone}-tint)"><span class="dot">${svg}</span><h3>${esc(name)}</h3><p>${esc(text)}</p><div class="chips">${chips.map((c) => `<span class="chip">${esc(c)}</span>`).join('')}</div></article>`,
+          `<article class="area" style="--tone:var(--${tone});--tint:var(--${tone}-tint)"><span class="dot">${svg}</span><h3>${esc(name)}</h3><p>${esc(text)}</p><p class="src">${chips.map(esc).join(', ')}</p></article>`,
       )
       .join('');
   }
@@ -71,6 +71,8 @@ const esc = (s) =>
     };
     const go = (i) => {
       i = Math.max(0, Math.min(N - 1, i));
+      anchor = i;
+      snapping = true;
       const { top, len } = range();
       scrollTo({ top: top + (len * i) / (N - 1), behavior: reduce ? 'auto' : 'smooth' });
     };
@@ -118,9 +120,63 @@ const esc = (s) =>
       layout();
       raf = pos === target ? 0 : requestAnimationFrame(loop);
     };
+    // Snap: once scrolling stops inside the ride, glide on to the next phone in the direction
+    // you scrolled (already after a small nudge), or back if you barely moved.
+    let anchor = 0; // phone the ride last rested on
+    let snapping = false;
+    let idle = 0;
+    let touching = false;
+    const NUDGE = 0.12;
+    const settle = () => {
+      const { top, len } = range();
+      // Outside the ride: remember which end you are at, so coming back in snaps the right way.
+      if (scrollY < top - 2) {
+        anchor = 0;
+        return;
+      }
+      if (scrollY > top + len + 2) {
+        anchor = N - 1;
+        return;
+      }
+      const p = fromScroll();
+      let to = Math.round(p);
+      if (p - anchor > NUDGE) to = Math.min(N - 1, Math.max(to, Math.ceil(p)));
+      else if (anchor - p > NUDGE) to = Math.max(0, Math.min(to, Math.floor(p)));
+      else to = anchor;
+      anchor = to;
+      const y = top + (len * to) / (N - 1);
+      if (Math.abs(scrollY - y) < 2) return;
+      snapping = true;
+      scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    const scheduleSettle = () => {
+      clearTimeout(idle);
+      if (touching) return;
+      idle = setTimeout(() => {
+        if (snapping) {
+          snapping = false; // our own glide ended
+          return;
+        }
+        settle();
+      }, 140);
+    };
+    addEventListener('touchstart', () => {
+      touching = true;
+      snapping = false;
+      clearTimeout(idle);
+    }, { passive: true });
+    addEventListener('touchend', () => {
+      touching = false;
+      scheduleSettle();
+    }, { passive: true });
+    addEventListener('wheel', () => {
+      snapping = false;
+    }, { passive: true });
+
     const onScroll = () => {
       target = fromScroll();
       if (!raf) raf = requestAnimationFrame(loop);
+      scheduleSettle();
     };
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', onScroll);
@@ -146,6 +202,7 @@ const esc = (s) =>
       if (s && !s.classList.contains('active')) go(Number(s.dataset.i));
     });
     target = pos = fromScroll();
+    anchor = Math.round(pos);
     layout();
   }
 }
