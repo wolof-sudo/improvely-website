@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs>
+<filter id="clay" x="-30%" y="-30%" width="160%" height="170%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="8" result="sb"/>
+<feOffset in="sb" dy="9" result="so"/>
+<feFlood flood-color="#000000" flood-opacity="0.30"/>
+<feComposite in2="so" operator="in" result="shadow"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="cb"/>
+<feOffset in="cb" dy="2" result="co"/>
+<feFlood flood-color="#000000" flood-opacity="0.24"/>
+<feComposite in2="co" operator="in" result="contact"/>
+<feGaussianBlur in="SourceAlpha" stdDeviation="4" result="ab"/>
+<feOffset in="ab" dx="3" dy="5" result="ao"/>
+<feComposite in="SourceAlpha" in2="ao" operator="out" result="hiRim"/>
+<feFlood flood-color="#ffffff" flood-opacity="0.42"/>
+<feComposite in2="hiRim" operator="in" result="hi"/>
+<feOffset in="ab" dx="-3" dy="-6" result="ao2"/>
+<feComposite in="SourceAlpha" in2="ao2" operator="out" result="loRim"/>
+<feFlood flood-color="#000000" flood-opacity="0.16"/>
+<feComposite in2="loRim" operator="in" result="lo"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/>
+<feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.06 0 0 0 0" result="na"/>
+<feComposite in="na" in2="SourceAlpha" operator="in" result="grain"/>
+<feMerge><feMergeNode in="shadow"/><feMergeNode in="contact"/><feMergeNode in="SourceGraphic"/><feMergeNode in="grain"/><feMergeNode in="hi"/><feMergeNode in="lo"/></feMerge>
+</filter>
+</defs>
+<rect width="1024" height="1024" rx="230" fill="#0E1120"/>
+<g transform="translate(512.0 512.0) scale(2.498) translate(-300 -300)">
+<circle cx="300" cy="310" r="128" fill="#FFD3B0" filter="url(#clay)"/>
+<circle cx="300" cy="292" r="86" fill="#FF9A4D" filter="url(#clay)"/>
+<circle cx="300" cy="274" r="46" fill="#FE6800" filter="url(#clay)"/></g></svg>
