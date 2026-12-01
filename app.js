@@ -36,30 +36,118 @@ const esc = (s) =>
 }
 
 // ---------------------------------------------------------------- a day with improvely
+// Pinned camera ride: scrolling through the (six screens tall) section moves the phones sideways.
 {
-  const items = [...document.querySelectorAll('#moments .moment')];
-  const shots = [...document.querySelectorAll('#storyScreen img')];
-  let current = 0;
-  const show = (i) => {
-    current = (i + items.length) % items.length;
-    const screen = items[current].dataset.screen;
-    items.forEach((li, n) => (n === current ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current')));
-    shots.forEach((img) => img.classList.toggle('on', img.dataset.screen === screen));
-  };
-  // On narrow screens the list sits below the phone: bring the phone back into view.
-  const phone = document.querySelector('.story-phone');
-  const narrow = matchMedia('(max-width: 860px)');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  items.forEach((li, n) =>
-    li.querySelector('button').addEventListener('click', () => {
-      show(n);
-      if (narrow.matches && phone && phone.getBoundingClientRect().bottom < 80) {
-        phone.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
+  const pin = document.getElementById('tag');
+  const slides = [...document.querySelectorAll('#rail .slide')];
+  const N = slides.length;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const copy = document.getElementById('storyCopy');
+  const time = document.getElementById('storyTime');
+  const title = document.getElementById('storyTitle');
+  const text = document.getElementById('storyText');
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+  const progress = document.getElementById('progress');
+
+  if (pin && N) {
+    progress.innerHTML = slides
+      .map((s, i) => `<button type="button" data-go="${i}" aria-label="${esc(s.dataset.time)} ${esc(s.dataset.title)}"><span></span></button>`)
+      .join('');
+    const bars = [...progress.children];
+    let cur = -1;
+    let pos = 0;
+    let target = 0;
+    let raf = 0;
+
+    // Scroll distance inside the section -> position 0..N-1
+    const range = () => {
+      const r = pin.getBoundingClientRect();
+      return { top: r.top + scrollY, len: Math.max(1, pin.offsetHeight - innerHeight) };
+    };
+    const fromScroll = () => {
+      const { top, len } = range();
+      return Math.max(0, Math.min(N - 1, ((scrollY - top) / len) * (N - 1)));
+    };
+    const go = (i) => {
+      i = Math.max(0, Math.min(N - 1, i));
+      const { top, len } = range();
+      scrollTo({ top: top + (len * i) / (N - 1), behavior: reduce ? 'auto' : 'smooth' });
+    };
+    const setActive = (i) => {
+      if (i === cur) return;
+      cur = i;
+      const s = slides[i];
+      slides.forEach((el, j) => el.classList.toggle('active', j === i));
+      bars.forEach((b, j) => {
+        b.classList.toggle('done', j < i);
+        if (j === i) b.setAttribute('aria-current', 'step');
+        else b.removeAttribute('aria-current');
+      });
+      pin.style.setProperty('--accent', s.style.getPropertyValue('--accent'));
+      time.textContent = s.dataset.time;
+      title.textContent = s.dataset.title;
+      text.textContent = s.dataset.text;
+      copy.classList.remove('swap');
+      void copy.offsetWidth;
+      copy.classList.add('swap');
+      prev.disabled = i === 0;
+      next.disabled = i === N - 1;
+    };
+    const layout = () => {
+      const w = slides[0].offsetWidth;
+      slides.forEach((s, i) => {
+        const d = i - pos;
+        const a = Math.abs(d);
+        const k = Math.min(a, 3);
+        const x = d * w * 0.82 - Math.sign(d) * Math.min(a, 2.5) * w * 0.1;
+        s.style.setProperty('--tx', `${x.toFixed(1)}px`);
+        s.style.setProperty('--sc', (1 - Math.min(k, 1.5) * 0.2).toFixed(3));
+        s.style.setProperty('--ry', reduce ? '0deg' : `${(Math.max(-1, Math.min(1, d)) * -30).toFixed(1)}deg`);
+        s.style.setProperty('--bl', reduce ? '0px' : `${(Math.max(0, Math.min(k, 2) - 0.6) * 3.4).toFixed(2)}px`);
+        s.style.setProperty('--op', Math.max(0, 1 - Math.max(0, k - 0.9) * 0.5).toFixed(2));
+        s.style.zIndex = String(10 - Math.round(a * 2));
+      });
+      // Hysteresis: switch only once the next phone is clearly in front.
+      if (cur < 0 || Math.abs(pos - cur) > 0.6) setActive(Math.round(pos));
+    };
+    // Ease towards the scroll position so it feels like a camera move.
+    const loop = () => {
+      pos += (target - pos) * (reduce ? 1 : 0.16);
+      if (Math.abs(target - pos) < 0.002) pos = target;
+      layout();
+      raf = pos === target ? 0 : requestAnimationFrame(loop);
+    };
+    const onScroll = () => {
+      target = fromScroll();
+      if (!raf) raf = requestAnimationFrame(loop);
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    prev.addEventListener('click', () => go(cur - 1));
+    next.addEventListener('click', () => go(cur + 1));
+    progress.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-go]');
+      if (b) go(Number(b.dataset.go));
+    });
+    const rail = document.getElementById('rail');
+    rail.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        go(cur + 1);
       }
-    }),
-  );
-  document.getElementById('prev')?.addEventListener('click', () => show(current - 1));
-  document.getElementById('next')?.addEventListener('click', () => show(current + 1));
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        go(cur - 1);
+      }
+    });
+    rail.addEventListener('click', (e) => {
+      const s = e.target.closest('.slide');
+      if (s && !s.classList.contains('active')) go(Number(s.dataset.i));
+    });
+    target = pos = fromScroll();
+    layout();
+  }
 }
 
 // ---------------------------------------------------------------- leaderboard
