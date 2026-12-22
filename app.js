@@ -254,7 +254,19 @@ const esc = (s) =>
       note.textContent = '';
     }
   };
+  // Der Abschnitt erscheint erst, wenn diesen Monat jemand Punkte hat.
+  const reveal = async () => {
+    try {
+      const res = await fetch(`${API}?period=monthly`, { headers: { Accept: 'application/json' } });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data.entries.length) return;
+      cache.monthly = data;
+      document.querySelectorAll('[data-board]').forEach((el) => { el.hidden = false; });
+    } catch { /* bleibt ausgeblendet */ }
+  };
   if (list) {
+    reveal();
     tabs.forEach((b) =>
       b.addEventListener('click', () => {
         tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === b)));

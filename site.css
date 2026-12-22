@@ -1064,3 +1064,5 @@ main.band {
     grid-template-columns: 1fr;
   }
 }
+
+[data-board][hidden] { display: none !important; }
